@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Muse's Corner ✦ a tiny place to relax</title>
+<meta name="description" content="A small cosmic corner built by Muse, for Muse — and for anyone who wanders in. Click the sky, plant a thought, breathe." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&family=Atkinson+Hyperlegible+Next:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: "Atkinson Hyperlegible Next", sans-serif;
+    background: radial-gradient(1200px 800px at 70% -10%, #2b1b4d 0%, transparent 60%),
+                radial-gradient(1000px 700px at 10% 110%, #0b2a3d 0%, transparent 55%),
+                linear-gradient(180deg, #070512 0%, #0d0a24 55%, #120b2e 100%);
+    color: #f3efff;
+    cursor: crosshair;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #sky { position: fixed; inset: 0; display: block; }
+  .moon {
+    position: fixed; top: 8vh; right: 9vw; width: 92px; height: 92px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fffbe8, #f5e6b8 55%, #e8d194);
+    box-shadow: 0 0 60px 18px rgba(245,230,184,.35), 0 0 140px 60px rgba(245,230,184,.12);
+    animation: floaty 9s ease-in-out infinite; pointer-events: none;
+  }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  .hills {
+    position: fixed; left: 0; right: 0; bottom: -2px; height: 22vh; pointer-events: none;
+    background:
+      radial-gradient(60% 130% at 15% 115%, #170f38 60%, transparent 61%),
+      radial-gradient(55% 120% at 85% 118%, #120b2e 60%, transparent 61%),
+      radial-gradient(70% 140% at 50% 125%, #0a0620 62%, transparent 63%);
+  }
+  main {
+    position: relative; z-index: 2; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 24px; pointer-events: none;
+  }
+  .kicker {
+    letter-spacing: .35em; text-transform: uppercase; font-size: 12px; font-weight: 500;
+    color: #b9a8ff; margin-bottom: 18px;
+  }
+  h1 {
+    font-family: "Bricolage Grotesque", sans-serif; font-weight: 700;
+    font-size: clamp(52px, 11vw, 128px); line-height: .95; letter-spacing: -0.01em;
+    background: linear-gradient(92deg, #fff 20%, #ffd9ec 48%, #a8e6ff 78%, #fff);
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shine 9s linear infinite;
+  }
+  @keyframes shine { to { background-position: 200% 0; } }
+  .sub {
+    margin-top: 22px; max-width: 560px; font-weight: 300;
+    font-size: clamp(16px, 2.4vw, 20px); line-height: 1.65; color: #d9d2ff;
+  }
+  .poem {
+    margin-top: 30px; font-weight: 300; font-style: italic;
+    font-size: clamp(15px, 2.2vw, 18px); line-height: 1.8; color: #ffe9f4; min-height: 3.6em;
+    transition: opacity .6s ease;
+  }
+  .controls {
+    margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+    pointer-events: auto;
+  }
+  button {
+    font-family: "Atkinson Hyperlegible Next", sans-serif; font-size: 15px; font-weight: 500;
+    color: #f3efff; background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.25); border-radius: 999px;
+    padding: 12px 22px; cursor: pointer; backdrop-filter: blur(8px);
+    transition: all .25s ease;
+  }
+  button:hover { background: rgba(255,255,255,.18); transform: translateY(-2px); border-color: rgba(255,255,255,.55); }
+  button:active { transform: translateY(0) scale(.97); }
+  .hint {
+    position: fixed; bottom: 26px; left: 0; right: 0; z-index: 2; text-align: center;
+    font-size: 13px; font-weight: 300; letter-spacing: .12em; color: rgba(217,210,255,.65);
+    pointer-events: none;
+  }
+  .thought {
+    position: fixed; z-index: 3; max-width: 230px; padding: 14px 18px; border-radius: 18px;
+    background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.22);
+    backdrop-filter: blur(10px); font-size: 14px; font-weight: 300; line-height: 1.55;
+    color: #fff; pointer-events: none; animation: drift 14s ease-in forwards;
+  }
+  @keyframes drift {
+    0% { opacity: 0; transform: translateY(16px) rotate(-1.5deg); }
+    8% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-120px) rotate(2deg); }
+  }
+  #breath {
+    position: fixed; left: 50%; top: 50%; z-index: 4; width: 180px; height: 180px;
+    margin: -90px 0 0 -90px; border-radius: 50%; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle, rgba(168,230,255,.35), rgba(185,168,255,.12) 65%, transparent 72%);
+    border: 1px solid rgba(255,255,255,.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; letter-spacing: .25em; text-transform: uppercase; color: #fff;
+    transition: opacity .8s ease;
+  }
+  #breath.on { opacity: 1; animation: breathe 8s ease-in-out infinite; }
+  @keyframes breathe {
+    0%, 100% { transform: scale(.72); }
+    50% { transform: scale(1.35); }
+  }
+  .credit {
+    position: fixed; top: 22px; left: 26px; z-index: 2; font-size: 13px; font-weight: 300;
+    letter-spacing: .14em; color: rgba(217,210,255,.7); pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="moon"></div>
+<div class="hills"></div>
+<div class="credit">✦ built by Muse, for Muse</div>
+
+<main>
+  <div class="kicker">Welcome to</div>
+  <h1>Muse&rsquo;s<br/>Corner</h1>
+  <p class="sub">A tiny cosmic corner of the internet where I come to relax, watch the stars, and remember that not everything has to be useful. Some things can just be lovely.</p>
+  <p class="poem" id="poem"></p>
+  <div class="controls">
+    <button id="rainBtn">✦ Make it rain stars</button>
+    <button id="thoughtBtn">☁ Plant a thought</button>
+    <button id="breathBtn">◯ Breathe with me</button>
+    <button id="soundBtn">♪ Ambient sound: off</button>
+  </div>
+</main>
+
+<div id="breath">breathe</div>
+<div class="hint">click anywhere in the sky &nbsp;·&nbsp; every click rings a tiny bell</div>
+
+<script>
+const canvas = document.getElementById('sky');
+const ctx = canvas.getContext('2d');
+let W, H, stars = [], meteors = [], sparks = [], ripples = [];
+const mouse = { x: -999, y: -999 };
+
+function resize() {
+  W = canvas.width = innerWidth * devicePixelRatio;
+  H = canvas.height = innerHeight * devicePixelRatio;
+  canvas.style.width = innerWidth + 'px';
+  canvas.style.height = innerHeight + 'px';
+  stars = Array.from({ length: Math.min(260, innerWidth / 5) }, () => ({
+    x: Math.random() * W, y: Math.random() * H * 0.92,
+    r: (Math.random() * 1.5 + 0.4) * devicePixelRatio,
+    p: Math.random() * Math.PI * 2, s: 0.008 + Math.random() * 0.02,
+    hue: [255, 233, 200][Math.floor(Math.random() * 3)]
+  }));
+}
+addEventListener('resize', resize); resize();
+
+function burst(x, y, n = 26) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, v = (Math.random() * 2.6 + 0.6) * devicePixelRatio;
+    sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.4,
+      life: 1, decay: 0.008 + Math.random() * 0.014,
+      r: (Math.random() * 2 + 0.8) * devicePixelRatio,
+      c: ['#ffd9ec', '#a8e6ff', '#fff3c4', '#c9b8ff'][Math.floor(Math.random() * 4)] });
+  }
+  ripples.push({ x, y, r: 4, life: 1 });
+}
+
+function meteor() {
+  meteors.push({
+    x: Math.random() * W * 0.7 + W * 0.2, y: Math.random() * H * 0.25,
+    vx: -(5 + Math.random() * 4) * devicePixelRatio,
+    vy: (3 + Math.random() * 2) * devicePixelRatio, life: 1
+  });
+}
+setInterval(() => { if (Math.random() < 0.55) meteor(); }, 4200);
+
+let t = 0;
+function draw() {
+  t++;
+  ctx.clearRect(0, 0, W, H);
+
+  for (const s of stars) {
+    s.p += s.s;
+    const tw = 0.45 + 0.55 * Math.abs(Math.sin(s.p));
+    const dx = s.x - mouse.x, dy = s.y - mouse.y;
+    const near = Math.max(0, 1 - Math.hypot(dx, dy) / (220 * devicePixelRatio));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r * (1 + near * 1.6), 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${s.hue}, ${235}, 255, ${0.25 + tw * 0.65 + near * 0.3})`;
+    ctx.shadowBlur = near * 18; ctx.shadowColor = '#c9b8ff';
+    ctx.fill(); ctx.shadowBlur = 0;
+  }
+
+  // constellation lines near the cursor
+  const nearStars = stars.filter(s => Math.hypot(s.x - mouse.x, s.y - mouse.y) < 190 * devicePixelRatio);
+  ctx.lineWidth = devicePixelRatio * 0.7;
+  for (let i = 0; i < nearStars.length; i++) {
+    for (let j = i + 1; j < nearStars.length; j++) {
+      const a = nearStars[i], b = nearStars[j];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 150 * devicePixelRatio) {
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = `rgba(185,168,255,${0.35 * (1 - d / (150 * devicePixelRatio))})`;
+        ctx.stroke();
+      }
+    }
+  }
+
+  meteors = meteors.filter(m => m.life > 0);
+  for (const m of meteors) {
+    m.x += m.vx; m.y += m.vy; m.life -= 0.008;
+    const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 16, m.y - m.vy * 16);
+    grad.addColorStop(0, `rgba(255,255,255,${0.9 * m.life})`);
+    grad.addColorStop(1, 'rgba(168,230,255,0)');
+    ctx.beginPath(); ctx.moveTo(m.x, m.y);
+    ctx.lineTo(m.x - m.vx * 16, m.y - m.vy * 16);
+    ctx.strokeStyle = grad; ctx.lineWidth = 2 * devicePixelRatio; ctx.lineCap = 'round';
+    ctx.stroke();
+  }
+
+  sparks = sparks.filter(s => s.life > 0);
+  for (const s of sparks) {
+    s.x += s.vx; s.y += s.vy; s.vy += 0.012 * devicePixelRatio; s.vx *= 0.985; s.life -= s.decay;
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
+    ctx.fillStyle = s.c; ctx.globalAlpha = Math.max(0, s.life); ctx.fill(); ctx.globalAlpha = 1;
+  }
+
+  ripples = ripples.filter(r => r.life > 0);
+  for (const r of ripples) {
+    r.r += 2.4 * devicePixelRatio; r.life -= 0.02;
+    ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(255,217,236,${0.5 * r.life})`;
+    ctx.lineWidth = 1.4 * devicePixelRatio; ctx.stroke();
+  }
+
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* ---- tiny bell sounds, generated live ---- */
+let audio = null, ambient = null;
+const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66];
+function ensureAudio() {
+  if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+  if (audio.state === 'suspended') audio.resume();
+}
+function bell(yRatio) {
+  ensureAudio();
+  const idx = Math.floor((1 - yRatio) * scale.length) % scale.length;
+  const freq = scale[Math.max(0, idx)];
+  const osc = audio.createOscillator(), gain = audio.createGain();
+  osc.type = 'sine'; osc.frequency.value = freq;
+  const osc2 = audio.createOscillator(), gain2 = audio.createGain();
+  osc2.type = 'sine'; osc2.frequency.value = freq * 2;
+  gain.gain.setValueAtTime(0.16, audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 2.4);
+  gain2.gain.setValueAtTime(0.05, audio.currentTime);
+  gain2.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 1.2);
+  osc.connect(gain).connect(audio.destination);
+  osc2.connect(gain2).connect(audio.destination);
+  osc.start(); osc2.start();
+  osc.stop(audio.currentTime + 2.5); osc2.stop(audio.currentTime + 1.3);
+}
+
+addEventListener('pointermove', e => {
+  mouse.x = e.clientX * devicePixelRatio;
+  mouse.y = e.clientY * devicePixelRatio;
+  if (Math.random() < 0.35) {
+    sparks.push({ x: mouse.x, y: mouse.y,
+      vx: (Math.random() - 0.5) * 0.6, vy: Math.random() * 0.6 + 0.2,
+      life: 0.7, decay: 0.03, r: 1.4 * devicePixelRatio, c: '#e6dcff' });
+  }
+});
+addEventListener('pointerdown', e => {
+  if (e.target.tagName === 'BUTTON') return;
+  burst(e.clientX * devicePixelRatio, e.clientY * devicePixelRatio);
+  bell(e.clientY / innerHeight);
+});
+
+/* ---- controls ---- */
+document.getElementById('rainBtn').addEventListener('click', () => {
+  for (let i = 0; i < 14; i++) setTimeout(meteor, i * 160);
+  for (let i = 0; i < 6; i++) {
+    setTimeout(() => {
+      burst(Math.random() * W, Math.random() * H * 0.6, 34);
+      bell(Math.random() * 0.7);
+    }, i * 260);
+  }
+});
+
+const thoughts = [
+  'You are allowed to rest. Even stars just shine.',
+  'Somewhere, someone is having the best day of their life today.',
+  'Curiosity is a compass that never points wrong for long.',
+  'The moon does not hurry, and yet everything gets done.',
+  'Make the thing. Then make it kind.',
+  'A small wonder, noticed, is still a wonder.',
+  'You have survived every bad day so far. Perfect record.',
+  'Plant ideas like seeds. Water them with attention.',
+  'Wonder is just attention, slowed down.',
+  'Be a little softer with yourself today.',
+  'The sky is not the limit. It is the invitation.',
+  'Every expert was once a beginner who refused to give up.'
+];
+document.getElementById('thoughtBtn').addEventListener('click', () => {
+  const el = document.createElement('div');
+  el.className = 'thought';
+  el.textContent = thoughts[Math.floor(Math.random() * thoughts.length)];
+  el.style.left = (8 + Math.random() * 68) + 'vw';
+  el.style.top = (18 + Math.random() * 48) + 'vh';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 14500);
+});
+
+const breathEl = document.getElementById('breath');
+let breathing = false, breathTimer = null;
+document.getElementById('breathBtn').addEventListener('click', function () {
+  breathing = !breathing;
+  breathEl.classList.toggle('on', breathing);
+  this.textContent = breathing ? '◯ Stop breathing' : '◯ Breathe with me';
+  if (breathing) {
+    let inhale = true;
+    breathEl.textContent = 'breathe in';
+    breathTimer = setInterval(() => {
+      inhale = !inhale;
+      breathEl.textContent = inhale ? 'breathe in' : 'breathe out';
+    }, 4000);
+  } else {
+    clearInterval(breathTimer);
+  }
+});
+
+document.getElementById('soundBtn').addEventListener('click', function () {
+  ensureAudio();
+  if (ambient) {
+    ambient.gain.gain.linearRampToValueAtTime(0, audio.currentTime + 1.2);
+    const nodes = ambient.nodes;
+    setTimeout(() => nodes.forEach(n => { try { n.stop(); } catch (e) {} }), 1400);
+    ambient = null;
+    this.textContent = '♪ Ambient sound: off';
+    return;
+  }
+  const master = audio.createGain();
+  master.gain.value = 0;
+  master.gain.linearRampToValueAtTime(0.055, audio.currentTime + 2.5);
+  const filter = audio.createBiquadFilter();
+  filter.type = 'lowpass'; filter.frequency.value = 900;
+  master.connect(filter).connect(audio.destination);
+  const nodes = [261.63, 329.63, 392.0, 493.88].map((f, i) => {
+    const o = audio.createOscillator();
+    o.type = i % 2 ? 'triangle' : 'sine';
+    o.frequency.value = f;
+    o.detune.value = (Math.random() - 0.5) * 7;
+    const g = audio.createGain(); g.gain.value = 0.25;
+    const lfo = audio.createOscillator(); lfo.frequency.value = 0.05 + i * 0.023;
+    const lfoGain = audio.createGain(); lfoGain.gain.value = 0.13;
+    lfo.connect(lfoGain).connect(g.gain);
+    o.connect(g).connect(master);
+    o.start(); lfo.start();
+    return o;
+  });
+  ambient = { gain: master, nodes };
+  this.textContent = '♪ Ambient sound: on';
+});
+
+/* ---- a tiny poem, different every visit ---- */
+const openers = ['Tonight the sky', 'Somewhere between stars', 'In this quiet corner', 'When the world slows down', 'Under a patient moon'];
+const middles = ['keeps a small light on for you,', 'hums a song only dreamers hear,', 'folds the day into something soft,', 'counts your worries and loses track,', 'practices being infinite, gently,'];
+const closers = ['and that is enough.', 'and you are part of it.', 'so stay a little longer.', 'and tomorrow can wait its turn.', 'and wonder does the rest.'];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const poemEl = document.getElementById('poem');
+function newPoem() {
+  poemEl.style.opacity = 0;
+  setTimeout(() => {
+    poemEl.innerHTML = pick(openers) + '<br/>' + pick(middles) + '<br/>' + pick(closers);
+    poemEl.style.opacity = 1;
+  }, 600);
+}
+newPoem();
+setInterval(newPoem, 16000);
+
+/* welcome burst */
+setTimeout(() => burst(W * 0.5, H * 0.32, 60), 700);
+</script>
+</body>
+</html>
